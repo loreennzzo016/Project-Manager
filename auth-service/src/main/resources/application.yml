@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/authdb}
+    username: ${SPRING_DATASOURCE_USERNAME:project}
+    password: ${SPRING_DATASOURCE_PASSWORD:project}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-long-production-secret-key}
+    access-token-minutes: 30
+    refresh-token-days: 7
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
